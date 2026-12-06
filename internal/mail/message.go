@@ -17,14 +17,14 @@ type Message struct {
 
 func (m Message) Bytes() []byte {
 	var msg strings.Builder
-	cleanId := strings.Trim(m.MessageID, "<>")
+	cleanID := strings.Trim(m.MessageID, "<>")
 
 	fmt.Fprintf(&msg, "From: %s\r\n", m.From)
 	fmt.Fprintf(&msg, "To: %s\r\n", strings.Join(m.To, ", "))
 	fmt.Fprintf(&msg, "Subject: %s\r\n", m.Subject)
 	fmt.Fprintf(&msg, "Date: %s\r\n", time.Now().Format(time.RFC1123Z))
-	if cleanId != "" {
-		fmt.Fprintf(&msg, "Message-ID: <%s>\r\n", cleanId)
+	if cleanID != "" {
+		fmt.Fprintf(&msg, "Message-ID: <%s>\r\n", cleanID)
 	}
 	fmt.Fprint(&msg, "MIME-Version: 1.0\r\n")
 	fmt.Fprint(&msg, "Content-Type: text/plain; charset=utf-8\r\n")
