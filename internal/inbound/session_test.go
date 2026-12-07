@@ -109,3 +109,12 @@ func TestExtractBody(t *testing.T) {
 		})
 	}
 }
+
+func TestAuth(t *testing.T) {
+	tests := []struct {
+		name          string
+		authenticated bool
+		to            string
+		wantCode      int
+	}{}
+}

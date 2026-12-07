@@ -37,7 +37,7 @@ var (
 			s.WriteTimeout = writeTimeout
 			s.ReadTimeout = readTimeout
 			s.AllowInsecureAuth = true
-			s.MaxMessageBytes = 10 << 10
+			s.MaxMessageBytes = 10 << 20
 			s.MaxRecipients = 5
 
 			log.Printf("[  SERVER  ] SMTP start on %s%s", s.Domain, s.Addr)

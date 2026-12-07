@@ -25,11 +25,12 @@ const (
 )
 
 type Session struct {
-	From        string
-	To          []string
-	sender      Sender
-	localDomain string
-	saveDir     string
+	authenticated bool
+	From          string
+	To            []string
+	sender        Sender
+	localDomain   string
+	saveDir       string
 }
 type Body struct {
 	Text string // text/plain
@@ -45,6 +46,14 @@ func (s *Session) Mail(from string, opts *smtp.MailOptions) error {
 func (s *Session) Rcpt(to string, opts *smtp.RcptOptions) error {
 	log.Println("Mail to: ", to)
 	domainTo, err := mail.GetDomain(to)
+	if !s.authenticated {
+		return &smtp.SMTPError{
+			Code:         530,
+			EnhancedCode: smtp.EnhancedCode{5, 7, 0},
+			Message:      "Authentication required",
+		}
+	}
+
 	if err != nil {
 		return &smtp.SMTPError{
 			Code:         553,
@@ -60,6 +69,7 @@ func (s *Session) Rcpt(to string, opts *smtp.RcptOptions) error {
 			Message:      "Message not delivered",
 		}
 	}
+
 	s.To = append(s.To, to)
 	return nil
 }
@@ -186,7 +196,6 @@ func extractBody(contentType, encoding string, r io.Reader, depth int) (Body, er
 			}
 		}
 		return body, nil
-
 	}
 	if mediaType != "text/plain" && mediaType != "text/html" {
 		return Body{}, nil
